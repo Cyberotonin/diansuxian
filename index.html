@@ -261,6 +261,34 @@ footer.site p{margin:.4rem 0}
 @media (hover:hover){.enter-btn:hover{background:var(--green);color:#000;
   box-shadow:0 0 30px rgba(57,255,20,.7)}}
 
+/* ---------- password shortcut ---------- */
+.pass-wrap{margin:1.1rem auto 0;width:100%;max-width:520px;text-align:left;
+  background:var(--reply);border:1px solid var(--border-green);border-radius:0;
+  padding:1rem;box-shadow:4px 4px 0 rgba(0,0,0,.9),0 0 22px rgba(57,255,20,.10)}
+.pass-label{margin:0;font-size:15px;line-height:1.7;color:var(--text)}
+.pass-label::before{content:"> ";color:var(--green);font-family:var(--mono);font-weight:700}
+.pass-form{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.pass-digits{display:flex;gap:.45rem}
+.pass-digit{width:clamp(2.55rem,11.5vw,3.1rem);height:3.4rem;padding:0;text-align:center;
+  background:#000;border:1px solid #3a3a3a;border-radius:0;color:var(--green);
+  font-family:var(--mono);font-size:26px;font-weight:700;
+  text-shadow:0 0 9px rgba(57,255,20,.65);caret-color:var(--green)}
+.pass-digit:focus{border-color:var(--cyan)}
+.pass-open{border:1px solid var(--green);background:#000;padding:.7rem 1.4rem;
+  font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.06em;
+  color:var(--green);border-radius:0;box-shadow:0 0 16px rgba(57,255,20,.3)}
+@media (hover:hover){.pass-open:hover{background:var(--green);color:#000;
+  box-shadow:0 0 26px rgba(57,255,20,.65)}}
+.pass-msg{margin:.85rem 0 0;font-size:15px;line-height:1.6;color:var(--rose)}
+.pass-msg::before{content:"> ";font-family:var(--mono);font-weight:700}
+.pass-msg.ok{color:var(--green);font-weight:700;text-shadow:0 0 10px rgba(57,255,20,.6)}
+@keyframes pass-shake{0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)}40%{transform:translateX(7px)}
+  60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.pass-shake{animation:pass-shake .4s ease}
+.pass-digits.err .pass-digit{border-color:var(--magenta);color:var(--magenta);
+  text-shadow:0 0 9px rgba(255,0,229,.65)}
+
 /* ---------- reader (thread view) ---------- */
 .reader{position:fixed;inset:0;z-index:50;overflow-y:auto}
 .reader .inner{width:100%;max-width:50rem;margin:0 auto;padding:0 1rem 7rem}
@@ -327,7 +355,7 @@ textarea.input{resize:vertical;border-radius:0;line-height:1.8}
 .form-notice a{color:var(--cyan);text-underline-offset:4px}
 
 @media (prefers-reduced-motion:reduce){
-  .title-worn,.rec-dot,.cursor-blink,.rise{animation:none}
+  .title-worn,.rec-dot,.cursor-blink,.rise,.pass-shake{animation:none}
   .hint-cell-safe,.hint-cell-mine,.hint-cell-flag{animation:none;
     box-shadow:inset 0 0 0 2.5px currentColor,0 0 14px currentColor}
   html{scroll-behavior:auto}
@@ -360,6 +388,22 @@ textarea.input{resize:vertical;border-radius:0;line-height:1.8}
       <p role="status" class="mine-hint-msg" id="mine-hint-msg" hidden></p>
       <div role="grid" aria-label="扫雷棋盘 10 行 10 列，共 15 颗雷" class="mine-grid signal-box" id="mine-grid" style="grid-template-columns:repeat(10,minmax(0,1fr))"></div>
       <p class="mine-help">左键翻开，右键插旗；手机上长按插旗，或打开「插旗模式」后点按。点已翻开的数字可快速展开周围（旗数须与数字相等）。卡住了就按「提示」，信号会直接告诉你开出的数字旁边哪格是雷、哪格能点。10×10，共 15 颗雷。</p>
+    </div>
+    <div class="pass-wrap font-serif-cn">
+      <p class="post-head"><span class="subject">快捷通道</span><span class="anon">Anonymous</span><span class="post-no">No.00000002</span></p>
+      <p class="pass-label" id="pass-label">知道口令的人不用扫雷。输入六位数密码，直接开门。</p>
+      <form class="pass-form" id="pass-form" novalidate>
+        <div class="pass-digits" id="pass-digits" role="group" aria-labelledby="pass-label">
+          <input class="pass-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="密码第 1 位" />
+          <input class="pass-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="密码第 2 位" />
+          <input class="pass-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="密码第 3 位" />
+          <input class="pass-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="密码第 4 位" />
+          <input class="pass-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="密码第 5 位" />
+          <input class="pass-digit" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="密码第 6 位" />
+        </div>
+        <button type="submit" class="pass-open btn-horror glow-soft" aria-label="用密码开门">[ 开门 ]</button>
+      </form>
+      <p role="status" class="pass-msg" id="pass-msg" hidden></p>
     </div>
     <button type="button" id="enter-btn" class="enter-btn btn-horror glow-soft font-serif-cn rise" aria-label="进入电素腺" hidden>[ 进入 /dx/ ]</button>
   </div>
@@ -1380,16 +1424,103 @@ msg.textContent = ">> " + formatHint(next);
 msg.hidden = false;
 renderMine();
 });
-$("enter-btn").addEventListener("click", () => {
+function unlockAndEnter() {
 try { sessionStorage.setItem("diansu-minesweeper-unlocked", "1");} catch (e) { /* private mode */}
 enterSite();
-});
+}
+$("enter-btn").addEventListener("click", unlockAndEnter);
 function enterSite() {
 $("gate").hidden = true;
 $("site").hidden = false;
 window.scrollTo(0, 0);
 drawStatic();
 }
+
+/* ---------------- password shortcut ---------------- */
+const PASSCODE = "200214";
+const passDigits = Array.from(document.querySelectorAll(".pass-digit"));
+const passBox = $("pass-digits");
+const passMsg = $("pass-msg");
+let passBusy = false;
+function passSay(text, ok) {
+passMsg.textContent = text;
+passMsg.className = "pass-msg" + (ok ? " ok" : " glow-magenta");
+passMsg.hidden = false;
+}
+function checkPasscode() {
+if (passBusy) return;
+const code = passDigits.map((d) => d.value).join("");
+if (code.length < 6) {
+passSay("还差 " + (6 - code.length) + " 位。六位数，一位都不能少。");
+passDigits[code.length].focus();
+return;
+}
+if (code === PASSCODE) {
+passBusy = true;
+passBox.classList.remove("err");
+passSay("口令对了。铁门开了——", true);
+setTimeout(unlockAndEnter, 350);
+return;
+}
+passSay("口令不对。铁门没动静，再想想。");
+passBox.classList.add("err", "pass-shake");
+setTimeout(() => {
+passBox.classList.remove("err", "pass-shake");
+passDigits.forEach((d) => { d.value = ""; });
+passDigits[0].focus();
+}, 450);
+}
+passDigits.forEach((digit, i) => {
+digit.addEventListener("input", () => {
+digit.value = digit.value.replace(/\D/g, "").slice(-1);
+passBox.classList.remove("err");
+if (digit.value && i < 5) passDigits[i + 1].focus();
+if (passDigits.every((d) => d.value)) checkPasscode();
+});
+digit.addEventListener("keydown", (e) => {
+if (e.key === "Backspace" && !digit.value && i > 0) {
+e.preventDefault();
+passDigits[i - 1].value = "";
+passDigits[i - 1].focus();
+} else if (e.key === "ArrowLeft" && i > 0) {
+e.preventDefault(); passDigits[i - 1].focus();
+} else if (e.key === "ArrowRight" && i < 5) {
+e.preventDefault(); passDigits[i + 1].focus();
+}
+});
+digit.addEventListener("paste", (e) => {
+e.preventDefault();
+const text = ((e.clipboardData || window.clipboardData).getData("text") || "")
+.replace(/\D/g, "").slice(0, 6);
+if (!text) return;
+passDigits.forEach((d, j) => { d.value = text[j] || ""; });
+passDigits[Math.min(text.length, 5)].focus();
+if (text.length === 6) checkPasscode();
+});
+});
+$("pass-form").addEventListener("submit", (e) => {
+e.preventDefault();
+checkPasscode();
+});
+/* 在门口直接敲六位数字，也能开门 */
+let keyBuffer = "", keyBufferAt = 0;
+document.addEventListener("keydown", (e) => {
+if ($("gate").hidden || passBusy) return;
+const t = e.target;
+if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+if (!/^[0-9]$/.test(e.key)) return;
+const now = Date.now();
+if (now - keyBufferAt > 4000) keyBuffer = "";
+keyBufferAt = now;
+keyBuffer = (keyBuffer + e.key).slice(-6);
+if (keyBuffer === PASSCODE) {
+keyBuffer = "";
+passBusy = true;
+passDigits.forEach((d, j) => { d.value = PASSCODE[j]; });
+passSay("口令对了。铁门开了——", true);
+setTimeout(unlockAndEnter, 350);
+}
+});
 
 /* ---------------- site content ---------------- */
 $("hero-kicker").textContent = "SIGNAL · " + profile.name + " · 杭州";
