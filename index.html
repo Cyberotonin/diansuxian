@@ -478,7 +478,7 @@ textarea.input{resize:vertical;border-radius:0;line-height:1.8}
 
       <section id="sstv" class="block" aria-label="SSTV 接收与发射">
         <h2 class="section-title worn-heading font-serif-cn">/sstv/ SSTV <span class="sub font-serif-cn">快捷慢扫描电视</span></h2>
-        <p class="note font-serif-cn">支持范围如实标注：接收与发射都只支持 Martin M1（VIS 44）、Scottie S1（VIS 60）、Robot 36（VIS 8）三种模式；PD、Wraase 等其他模式暂不支持。接收时自动读 VIS 头识别模式，没有头部的录音请手动选模式（从第一个同步脉冲起解，可能错位）。</p>
+        <p class="note font-serif-cn">接收与发射都只支持 Martin M1（VIS 44）、Scottie S1（VIS 60）、Robot 36（VIS 8）三种模式；PD、Wraase 等其他模式暂不支持。接收时自动读 VIS 头识别模式，没有头部的录音请手动选模式。</p>
         <h3 class="subhead font-serif-cn"><span aria-hidden="true" class="rec-dot">●</span> 接收</h3>
         <div class="controls font-serif-cn" role="group" aria-label="接收模式" id="rx-modes">
           <button type="button" class="chip btn-horror rx-chip" data-mode="auto" aria-pressed="true">自动识别（VIS）</button>
@@ -1877,7 +1877,7 @@ if (!res.ok) { $("rx-status").textContent = res.error; return false;}
 drawResult(res);
 hasImage = true;
 $("save-png").disabled = false;
-$("rx-status").textContent = sourceLabel + "：" + SSTV_MODES[res.mode].label +
+$("rx-status").textContent = (sourceLabel? sourceLabel + "：" : "") + SSTV_MODES[res.mode].label +
 (res.vis!== null
   ? (res.vis === SSTV_MODES[res.mode].vis
     ? "（VIS " + res.vis + "）"
@@ -1951,7 +1951,7 @@ const all = new Float32Array(total);
 let off = 0;
 for (const c of m.chunks) { all.set(c, off); off += c.length;}
 $("rx-status").textContent = "接收停止，正在完成解码…";
-setTimeout(() => decodeSamples(all, m.sampleRate, "麦克风接收"), 30);
+setTimeout(() => decodeSamples(all, m.sampleRate, ""), 30);
 }
 }
 async function startMic() {
@@ -2000,7 +2000,7 @@ decodeSstv(all, m.sampleRate, rxMode === "auto"? null: rxMode)
 if (mic !== m || !res.ok) return;
 if (res.complete) {
 stopMic(false);
-applyResult(res, "麦克风接收");
+applyResult(res, "");
 return;
 }
 drawResult(res);
@@ -2077,9 +2077,8 @@ const dl = $("tx-download");
 dl.href = txUrl;
 dl.download = "sstv-" + mode + ".wav";
 $("tx-audio-row").hidden = false;
-$("tx-status").textContent = "已编码：" + spec.label + "，" + width + "×" + height +
-"，时长 " + (samples.length / 44100).toFixed(1) +
-" 秒。播放时音量别太小；导出 WAV 后可用电台或另一台设备接收。";
+$("tx-status").textContent = spec.label + "，" + width + "×" + height +
+"，时长 " + (samples.length / 44100).toFixed(1) + " 秒。";
 }
 document.querySelectorAll(".tx-chip").forEach((chip) => {
 chip.addEventListener("click", () => {
